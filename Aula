@@ -1,0 +1,129 @@
+console.log("\n== 1) Tipos primitivos + typeof ==");
+
+const texto = "Olá";
+const numero = 10;
+const booleano = true;
+let indefinido;
+const nulo = null;
+const big = 123456789012345678901234567890n;
+const simbolo = Symbol("id");
+
+console.log(typeof texto); // string
+console.log(typeof numero); // number
+console.log(typeof booleano); // boolean
+console.log(typeof indefinido); // undefined
+console.log(typeof nulo); // object (bug histórico do JavaScript)
+console.log(typeof big); // bigint
+console.log(typeof simbolo); // symbol
+
+
+console.log("\n== 2) BigInt e Symbol ==");
+
+const numeroGrande = 999999999999999999999999999n;
+console.log(numeroGrande); // 999999999999999999999999999n
+console.log(typeof numeroGrande); // bigint
+
+const id1 = Symbol("id");
+const id2 = Symbol("id");
+
+console.log(id1 === id2); // false (symbols são sempre únicos)
+console.log(typeof id1); // symbol
+
+
+console.log("\n== 3) Operadores matemáticos, lógicos e comparação ==");
+
+// matemáticos
+console.log(10 + 5); // 15
+console.log(10 * 2); // 20
+
+// lógicos
+console.log(true && false); // false
+console.log(true || false); // true
+
+// comparação
+console.log(5 > 3); // true
+console.log(5 == "5"); // true (comparação com conversão)
+console.log(5 === "5"); // false (comparação estrita)
+
+
+console.log("\n== 4) Concatenação e conversão dinâmica ==");
+
+console.log(2 + "2"); // "22" (concatenação)
+console.log(2 + (+"2")); // 4 (conversão para number)
+
+console.log("Idade: " + 20); // "Idade: 20"
+
+
+console.log("\n== 5) Escopo léxico e blocos {} ==");
+
+// bloco simples
+{
+  const dentroDoBloco = "Estou dentro do bloco";
+  console.log(dentroDoBloco); // Estou dentro do bloco
+}
+
+// de fora para dentro
+const fora = "Variável externa";
+
+{
+  console.log(fora); // Variável externa
+}
+
+// var vazando do bloco
+if (true) {
+  var vazou = "var escapa do bloco";
+}
+
+console.log(vazou); // var escapa do bloco
+
+
+console.log("\n== 6) Shadowing com const ==");
+
+const bloco = "valor";
+
+if (true) {
+  console.log(bloco); // valor
+
+  {
+    const bloco = "outro valor";
+    console.log(bloco); // outro valor
+  }
+
+  console.log(bloco); // valor
+}
+
+console.log(bloco); // valor
+
+
+console.log("\n== 7) Imutabilidade ==");
+
+let palavra = "javascript";
+
+palavra.toUpperCase();
+console.log(palavra); // javascript (não mudou)
+
+palavra = palavra.toUpperCase();
+console.log(palavra); // JAVASCRIPT
+
+
+console.log("\n== 8) Assincronismo com setTimeout ==");
+console.log("setTimeout entra na fila e executa depois do código atual.");
+
+console.log("A");
+
+setTimeout(() => {
+  console.log("B"); // executa depois
+}, 0);
+
+console.log("C"); // executa antes do B
+
+
+console.log("\n== Exemplo com dois timeouts ==");
+
+setTimeout(() => {
+  console.log("Timeout 0"); // executa primeiro
+}, 0);
+
+setTimeout(() => {
+  console.log("Timeout 100"); // executa depois
+}, 100);
